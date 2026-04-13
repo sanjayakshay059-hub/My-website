@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HelpHub</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f4f4;
+      text-align: center;
+      padding: 20px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      width: 80%;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🤝 HelpHub</h1>
+  <p>A place to share problems and get help</p>
+
+  <div class="box">
+    <h2>Submit Your Problem</h2>
+    <textarea id="problem" rows="4" cols="50" placeholder="Write your problem..."></textarea><br><br>
+    <button onclick="submitProblem()">Submit</button>
+  </div>
+
+  <div class="box">
+    <h2>Problems</h2>
+    <ul id="list"></ul>
+  </div>
+
+  <script>
+    function submitProblem() {
+      let input = document.getElementById("problem").value;
+      if(input.trim() === "") return;
+
+      let li = document.createElement("li");
+      li.textContent = input;
+
+      document.getElementById("list").appendChild(li);
+      document.getElementById("problem").value = "";
+    }
+  </script>
+
+</body>
+</html>
